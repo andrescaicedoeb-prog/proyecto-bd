@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos — Mi Tienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="solo-lectura">
+  <header class="navbar">
+    <div class="contenedor nav-contenido">
+      <a href="index.html" class="logo"><span class="logo-punto"></span>Mi<strong>Tienda</strong></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html" class="activo" aria-current="page">Productos</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="resenas.html">Reseñas</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+      <div class="encabezado-pagina">
+        <span class="etiqueta">Catálogo</span>
+        <h1>Productos</h1>
+        <p>Todo lo que tenemos disponible, actualizado en tiempo real.</p>
+      </div>
+      <div id="listaProductos" class="lista-productos"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer-contenido">
+      <p>&copy; 2026 Mi Tienda — Proyecto formativo con Node.js, Express y MySQL. Hecho por Edwin Caicedo.</p>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="productos.html">Productos</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="resenas.html">Reseñas</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

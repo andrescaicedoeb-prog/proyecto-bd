@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mi Tienda: catálogo en línea con los productos disponibles." />
+  <title>Mi Tienda — Catálogo en línea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="solo-lectura">
+  <header class="navbar">
+    <div class="contenedor nav-contenido">
+      <a href="index.html" class="logo"><span class="logo-punto"></span>Mi<strong>Tienda</strong></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="activo" aria-current="page">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="resenas.html">Reseñas</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="fondo-orbes" aria-hidden="true">
+        <span class="orbe orbe-1"></span>
+        <span class="orbe orbe-2"></span>
+        <span class="orbe orbe-3"></span>
+      </div>
+      <span class="estrella" aria-hidden="true">✱</span>
+      <div class="contenedor">
+        <span class="hero-eyebrow"><span class="punto"></span>Catálogo actualizado en vivo</span>
+        <h1>
+          <span class="linea"><span>Tu setup,</span></span>
+          <span class="linea"><span>a otro</span></span>
+          <span class="linea"><span class="acento">nivel.</span></span>
+        </h1>
+        <p class="hero-sub">Explora el catálogo y encuentra lo que buscas.</p>
+        <div class="hero-botones">
+          <a href="productos.html" class="btn btn-primario">Ver catálogo</a>
+          <a href="contacto.html" class="btn btn-fantasma">Escríbenos</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta-pista">
+        <div class="cinta-grupo">
+          <span>Catálogo</span><i>✱</i><span>Novedades</span><i>✱</i><span>Contacto</span><i>✱</i><span>Mi Tienda</span><i>✱</i>
+          <span>Catálogo</span><i>✱</i><span>Novedades</span><i>✱</i><span>Contacto</span><i>✱</i><span>Mi Tienda</span><i>✱</i>
+        </div>
+        <div class="cinta-grupo">
+          <span>Catálogo</span><i>✱</i><span>Novedades</span><i>✱</i><span>Contacto</span><i>✱</i><span>Mi Tienda</span><i>✱</i>
+          <span>Catálogo</span><i>✱</i><span>Novedades</span><i>✱</i><span>Contacto</span><i>✱</i><span>Mi Tienda</span><i>✱</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="encabezado-seccion revelar">
+          <div>
+            <span class="etiqueta">Recién llegados</span>
+            <h2 class="titulo-seccion">Lo último en la tienda.</h2>
+          </div>
+          <a href="productos.html" class="enlace-flecha">Ver todo el catálogo →</a>
+        </div>
+        <div id="listaProductos" class="lista-productos"></div>
+      </div>
+    </section>
+
+    <section class="seccion" style="padding-top: 0;">
+      <div class="contenedor">
+        <div class="cta revelar">
+          <h2>¿Dudas antes de elegir?</h2>
+          <p>Cuéntanos qué buscas y te ayudamos a encontrarlo.</p>
+          <div class="hero-botones">
+            <a href="contacto.html" class="btn btn-primario">Contactar</a>
+            <a href="productos.html" class="btn btn-fantasma">Ir al catálogo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer-contenido">
+      <p>&copy; 2026 Mi Tienda — Proyecto formativo con Node.js, Express y MySQL. Hecho por Edwin Caicedo.</p>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="productos.html">Productos</a>
+        <a href="formulario.html">Formulario</a>
+        <a href="resenas.html">Reseñas</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
