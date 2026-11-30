@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -90,6 +91,106 @@
     </div>
   </footer>
 
+  <script>
+  (function () {
+    var contenedor = null;
+    function asegurar() {
+      if (contenedor && document.body.contains(contenedor)) return contenedor;
+      contenedor = document.createElement('div');
+      contenedor.className = 'toast-contenedor';
+      document.body.appendChild(contenedor);
+      return contenedor;
+    }
+    window.alert = function (mensaje) {
+      var c = asegurar();
+      var t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = mensaje;
+      c.appendChild(t);
+      setTimeout(function () {
+        t.classList.add('saliendo');
+        setTimeout(function () { t.remove(); }, 300);
+      }, 3000);
+      return true;
+    };
+  })();
+  </script>
   <script src="app.js"></script>
+  <script>
+  (function () {
+    function formatear(texto) {
+      return texto.replace(/\$\s*([\d.,]+)/g, function (_, num) {
+        var n = parseFloat(String(num).replace(',', '.'));
+        if (isNaN(n)) return '$' + num;
+        return '$' + Math.round(n).toLocaleString('es-CO');
+      });
+    }
+    function formatearTodo() {
+      document.querySelectorAll('.producto-precio').forEach(function (el) {
+        if (el.dataset.formateado) return;
+        el.textContent = formatear(el.textContent);
+        el.dataset.formateado = '1';
+      });
+    }
+    var lista = document.getElementById('listaProductos');
+    if (lista) {
+      new MutationObserver(formatearTodo).observe(lista, { childList: true, subtree: true });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', formatearTodo);
+    } else {
+      formatearTodo();
+    }
+    setTimeout(formatearTodo, 800);
+    setTimeout(formatearTodo, 2000);
+  })();
+  </script>
+  <script>
+  (function () {
+    function mostrarConfirmacion(mensaje) {
+      return new Promise(function (resolver) {
+        var fondo = document.createElement('div');
+        fondo.className = 'modal-confirmacion-fondo';
+        var tarjeta = document.createElement('div');
+        tarjeta.className = 'modal-confirmacion-tarjeta';
+        var msg = document.createElement('p');
+        msg.className = 'modal-confirmacion-mensaje';
+        msg.textContent = mensaje;
+        var botones = document.createElement('div');
+        botones.className = 'modal-confirmacion-botones';
+        var cancelar = document.createElement('button');
+        cancelar.className = 'btn btn-cancelar';
+        cancelar.textContent = 'Cancelar';
+        var aceptar = document.createElement('button');
+        aceptar.className = 'btn btn-eliminar';
+        aceptar.textContent = 'Eliminar';
+        botones.appendChild(cancelar);
+        botones.appendChild(aceptar);
+        tarjeta.appendChild(msg);
+        tarjeta.appendChild(botones);
+        fondo.appendChild(tarjeta);
+        document.body.appendChild(fondo);
+        function cerrar(resultado) { fondo.remove(); resolver(resultado); }
+        cancelar.addEventListener('click', function () { cerrar(false); });
+        aceptar.addEventListener('click', function () { cerrar(true); });
+        fondo.addEventListener('click', function (e) { if (e.target === fondo) cerrar(false); });
+      });
+    }
+    window.eliminarProducto = async function (id) {
+      var ok = await mostrarConfirmacion('¿Deseas eliminar este producto de la base de datos?');
+      if (!ok) return;
+      try {
+        await fetch(API_URL + '/productos/' + id, { method: 'DELETE' });
+        if (typeof productoId !== 'undefined' && productoId && productoId.value == id) {
+          if (typeof cancelarEdicion === 'function') cancelarEdicion();
+        }
+        if (typeof cargarProductos === 'function') cargarProductos();
+      } catch (e) {
+        console.error(e);
+        window.alert('Error de conexión con el servidor.');
+      }
+    };
+  })();
+  </script>
 </body>
 </html>
