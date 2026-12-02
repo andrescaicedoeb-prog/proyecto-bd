@@ -133,6 +133,11 @@ p { text-wrap: pretty; }
 .tarjeta h2 { margin-bottom: 22px; font-size: 1.02rem; font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; }
 .dos-col { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: clamp(20px, 2.6vw, 28px); align-items: start; }
 .dos-col > .tarjeta:first-child { position: sticky; top: 86px; }
+.resenas-layout { padding-top: 28px; }
+.selector-calificacion { position: relative; display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); background: var(--bg-2); }
+.selector-calificacion select { width: 100%; padding: 9px 10px; color: var(--ink); background: var(--panel); border: 1px solid var(--line-fuerte); border-radius: 0; font: 500 .88rem var(--fuente-cuerpo); }
+.calificacion-decorativa { color: var(--accent); font-size: 1.25rem; letter-spacing: .22em; line-height: 1; }
+.selector-calificacion small { color: var(--ink-soft); font-size: .72rem; }
 
 /* ---------- Formularios ---------- */
 .campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
