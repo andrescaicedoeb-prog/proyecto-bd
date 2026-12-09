@@ -359,7 +359,8 @@ app.post("/resenas", async (req, res) => {
             cliente,
             calificacion: Number(calificacion),
             comentario,
-            etiquetas: {
+            etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+            detalles: {
                 pros: detalles?.pros || "",
                 contras: detalles?.contras || "",
             },
@@ -368,7 +369,7 @@ app.post("/resenas", async (req, res) => {
 
         res.status(201).json({
             mensaje: "Reseñas resgistrada correctamente",
-            id: resenaGuardada_id,
+            id: resenaGuardada._id,
             documento: resenaGuardada,
         });
     } catch (error) {
@@ -389,7 +390,7 @@ app.put("/resenas/:id", async (req, res) => {
             {
                 producto,
                 cliente,
-                calificacion: Number,
+                calificacion: Number(calificacion),
                 comentario,
                 etiquetas: Array.isArray(etiquetas) ? etiquetas: [],
                 detalles: {

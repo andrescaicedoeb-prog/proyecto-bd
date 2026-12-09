@@ -239,3 +239,48 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Resenas ---------- */
+.resenas-layout { grid-template-columns: minmax(300px, .9fr) minmax(0, 1.35fr); gap: clamp(20px, 3vw, 32px); padding-top: 28px; }
+.resenas-layout > .tarjeta:first-child { position: static; }
+#registroResena, #seccionListaResenas { min-width: 0; padding: clamp(22px, 3vw, 32px); }
+#registroResena h2, #seccionListaResenas h2 { margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: .96rem; letter-spacing: .08em; }
+#formularioResena .campo { margin-bottom: 18px; }
+#formularioResena .campo textarea { min-height: 120px; }
+.selector-calificacion { display: grid; gap: 9px; padding: 13px 14px; border: 1px solid var(--line); background: var(--bg-2); }
+.selector-calificacion select { width: 100%; min-height: 42px; padding: 9px 11px; color: var(--ink); background: var(--panel); border: 1px solid var(--line-fuerte); border-radius: 0; font: 500 .86rem var(--fuente-cuerpo); }
+.selector-calificacion select:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.selector-calificacion small { color: var(--ink-soft); font-size: .72rem; }
+.calificacion-decorativa { color: var(--accent); font-size: 1rem; letter-spacing: .16em; line-height: 1; }
+.acciones-form { gap: 10px; margin-top: 24px; }
+.acciones-form .btn { min-height: 42px; }
+#seccionListaResenas { align-self: start; }
+.lista-resenas, #listaResenas, #ListaResenas { display: flex; flex-direction: column; min-width: 0; }
+.lista-resenas > p, #listaResenas > p, #ListaResenas > p { padding: 18px 0 4px; color: var(--ink-soft) !important; font-size: .86rem; line-height: 1.6; }
+.tarjeta-resena { padding: 22px 0; border-bottom: 1px solid var(--line); animation: aparecer .45s ease both; }
+.tarjeta-resena:first-child { border-top: 1px solid var(--line); }
+.resena-encabezado { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.resena-producto { font-family: var(--fuente-titulo); font-size: 1.04rem; font-weight: 700; line-height: 1.35; }
+.resena-cliente { margin-top: 4px; color: var(--ink-soft); font-size: .76rem; }
+.resena-estrellas { flex: 0 0 auto; color: var(--accent); font-size: .98rem; letter-spacing: .1em; white-space: nowrap; }
+.resena-comentario { margin: 17px 0; padding-left: 14px; border-left: 2px solid var(--line-fuerte); font-size: .88rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.resena-etiquetas { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0; }
+.etiqueta-mongo { padding: 4px 9px; color: var(--accent); background: var(--bg-2); border: 1px solid var(--line); font-size: .67rem; letter-spacing: .03em; }
+.resena-detalles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.detalle-item { min-width: 0; padding: 11px 13px; background: var(--bg-2); color: var(--ink-soft); font-size: .76rem; line-height: 1.55; overflow-wrap: anywhere; }
+.detalle-item strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: .63rem; letter-spacing: .1em; text-transform: uppercase; }
+.detalle-pros { border-left: 2px solid var(--ok); }
+.detalle-contra { border-left: 2px solid var(--danger); }
+.resena-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.resena-meta { color: var(--ink-soft); font-size: .69rem; }
+.tarjeta-resena .acciones { gap: 7px; margin-left: auto; }
+@media (max-width: 900px) {
+  .resenas-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #registroResena, #seccionListaResenas { padding: 20px; }
+  .resena-encabezado { flex-direction: column; gap: 8px; }
+  .resena-detalles { grid-template-columns: 1fr; }
+  .resena-footer { align-items: flex-start; }
+  .tarjeta-resena .acciones { width: 100%; margin-left: 0; }
+}
